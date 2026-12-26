@@ -46,8 +46,8 @@ public:
     TTEntry alwaysReplace;
 };
 
-// 1024 MB
-constexpr U64 maxHash = (1024 * 1000000) / sizeof(TTBucket);
+// 65536 MB
+constexpr U64 maxHash = (65536ULL * 1000000) / sizeof(TTBucket);
 // 8 MB
 constexpr U64 defaultHash = (8 * 1000000) / sizeof(TTBucket);
 
