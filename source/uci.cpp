@@ -364,7 +364,7 @@ static void SetOption(std::string& command, SEARCH::SearchContext* ctx) {
     StopSearchThreads();
 
     if (command.find("Hash") != std::string::npos) {
-        U64 hashSize = (ReadParam("value", command) * 1000000ULL) / sizeof(TTEntry);
+        U64 hashSize = (ReadParam("value", command) * 1000000ULL) / sizeof(TTBucket);
         ctx->TT->Resize(hashSize);
         return;
     }
@@ -431,7 +431,7 @@ static void SetOption(std::string& command, SEARCH::SearchContext* ctx) {
 static void PrintEngineInfo() {
     std::cout << "id name Eleanor v" << EleanorVersion << std::endl;
     std::cout << "id author rektdie" << std::endl;
-    std::cout << "option name Hash type spin default 8 min 1 max 1024" << std::endl;
+    std::cout << "option name Hash type spin default 8 min 1 max 65536" << std::endl;
     std::cout << "option name Threads type spin default 1 min 1 max 512" << std::endl;
     std::cout << "option name UCI_ShowWDL type check default false" << std::endl;
 
